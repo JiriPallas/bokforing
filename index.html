@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Öva bokföring med magistern, BAS-konton och T-konton. Skapa balansräkning och resultaträkning.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>Bokföring med T-konton</title>
+<title>Hos magistern – ekonomiträning</title>
 <style>
 :root{font-family:Segoe UI,Arial,sans-serif;color:#173b38;background:#f3f7f6;font-size:16px;line-height:1.5;--ink:#173b38;--muted:#526963;--line:#cbd9d5;--green:#146b53;--yellow:#ffec75}
 *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button,input,select{border-radius:8px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1979af;outline-offset:3px}button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:.6rem 1rem;min-height:44px;font-weight:600}button:hover:enabled{background:#edf5f1}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover:enabled{background:#0b533e}.quiet{background:transparent}.small{font-size:.875rem;color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2}h2{font-size:1.5rem;line-height:1.3}h3{font-size:1.05rem}input,select{min-width:0;width:100%;border:1px solid #afc3bc;padding:.65rem;background:white;color:var(--ink);min-height:44px}input[aria-invalid="true"]{border:2px solid #ae3434;background:#fff2f0}[hidden]{display:none!important}.tabular{font-variant-numeric:tabular-nums}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -14,15 +14,36 @@ dialog{border:0;border-radius:18px;padding:0;width:min(980px,calc(100% - 32px));
 @media(max-width:600px){.masthead{padding:1rem}.teacher-actions{width:100%;justify-content:space-between}.workspace{padding:1rem}.modal-top,.modal-body,.modal-nav{padding:1rem}.entry-head,.entry-row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 36px;gap:.35rem}.entry-head{font-size:.8rem}.account-select{font-size:.875rem;padding:.5rem;min-height:48px}.remove-row{min-width:36px;padding:.3rem}.entry-row input{padding:.55rem .3rem;font-size:1rem}.feedback strong{font-size:1.25rem}.entry-actions button{flex:1 1 auto}.answer-table{font-size:.85rem}.answer-table th,.answer-table td{padding:.4rem}.report{padding:.8rem}.report-table th,.report-table td{padding:.5rem .3rem}.modal-nav label{width:100%}dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}.picker{padding:.65rem}.picker-results button{font-size:.95rem}.legend{font-size:.8rem}}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:arrive .16s ease-out}@keyframes arrive{from{transform:translateY(12px);opacity:.8}to{transform:none;opacity:1}}}
 </style>
+<style>
+.home{max-width:1280px;margin:auto;padding:clamp(1.2rem,4vw,3rem)}.home-intro{max-width:850px;margin-bottom:2rem;display:grid;gap:.8rem}.block-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.2rem}.block-card{padding:1.4rem;background:white;border:1px solid var(--line);border-radius:14px;display:grid;gap:.8rem;align-content:start}.block-card p{color:var(--muted)}.block-card button{justify-self:start;margin-top:.4rem}.block-status{font-size:.875rem;font-weight:650;color:var(--green)}.block-card.planned{background:#f8faf9}.block-card.planned .block-status{color:var(--muted)}.analysis-layout{display:grid;gap:1.5rem}.analysis-controls{display:flex;align-items:end;gap:1rem;flex-wrap:wrap}.analysis-controls label{display:grid;gap:.35rem;flex:1;max-width:520px}.analysis-note{padding:1rem 1.2rem;background:#fff2c7;border-radius:10px;max-width:1000px}.statement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem;align-items:start}.statement{background:white;border:1px solid var(--line);border-radius:12px;padding:1rem;min-width:0}.statement h3{margin-bottom:.6rem}.statement table{width:100%;border-collapse:collapse;font-size:.95rem}.statement th,.statement td{padding:.5rem .3rem;border-bottom:1px solid var(--line);text-align:left}.statement td:last-child,.statement th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.statement .statement-section th{text-align:left;padding-top:.8rem;color:var(--green)}.statement .statement-total{font-weight:750;background:#f1f7f4}.statement tr.selected-numerator{background:#dcecff;box-shadow:inset 4px 0 #2469a7}.statement tr.selected-denominator{background:#fff0c7;box-shadow:inset 4px 0 #a46b00}.statement tr.selected-both{background:#e8e4f6;box-shadow:inset 4px 0 #6f5497}.ratio-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem}.ratio-card{display:grid;text-align:left;gap:.5rem;background:white;padding:1.1rem;align-content:start}.ratio-card span{font-size:1.6rem;font-weight:750}.ratio-card small{font-weight:400;color:var(--muted)}.ratio-solution{max-width:1100px;background:#edf6f1;border:1px solid #aacdbd;border-radius:12px;padding:1.2rem;display:grid;gap:.6rem}.ratio-solution h3{font-size:1.3rem}.ratio-solution .calculation{font-size:1.25rem;font-weight:650;font-variant-numeric:tabular-nums}.ratio-dialog{width:min(1160px,calc(100% - 32px))}.ratio-dialog-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem;align-items:start}.ratio-question{display:grid;gap:1rem;position:sticky;top:0;background:white;min-width:0}.ratio-fields{display:grid;gap:.8rem}.ratio-fields label{display:grid;gap:.3rem;font-weight:600}.ratio-fields .small{font-weight:400}.statement-tabs{display:flex;gap:.5rem;margin-bottom:.75rem}.statement-tabs button[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}.statement-source .statement{padding:.7rem}.statement-source .statement table{font-size:.875rem}.statement-source .statement th,.statement-source .statement td{padding:.38rem .2rem}.source-legend{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.875rem;margin-top:.75rem}.source-legend span{padding:.2rem .45rem;border-radius:4px}.source-legend .numerator{background:#dcecff}.source-legend .denominator{background:#fff0c7}.analysis-assumptions{padding:1rem;background:#f0f5f2;border-radius:8px;font-size:.95rem}.ratio-end{margin-top:1rem;font-weight:650;color:var(--green)}
+@media(max-width:850px){.statement-grid{grid-template-columns:1fr}.ratio-dialog-grid{grid-template-columns:1fr}.ratio-question{position:static;order:0}.statement-source{order:1}.ratio-dialog{width:calc(100% - 16px)}.statement-tabs{position:static}.ratio-fields select{font-size:1rem}.statement-source .statement table{font-size:.95rem}}
+</style>
+<style>
+.statement table{table-layout:fixed}.statement th:first-child:not([colspan]){width:65%}.statement td:first-child,.statement th:first-child{overflow-wrap:anywhere}.statement-tabs{flex-wrap:wrap}
+</style>
 </head>
 <body>
-<header class="masthead"><div><p class="small">Bokföring steg för steg</p><h1>T-konton</h1></div><div class="teacher-actions"><span id="progress" class="small tabular"></span><button class="primary" id="teacher" type="button">Till magistern</button></div></header>
+<section id="home-app" class="home">
+ <div class="home-intro"><p class="small">MIE11–MIE14 · Tentaträning</p><h1>Hos magistern</h1><p>Välj ett ämnesblock. Lös uppgifterna hos magistern, kontrollera svaret och se hur siffrorna hänger ihop.</p></div>
+ <div class="block-grid">
+  <section class="block-card"><span class="block-status">Tillgängligt · 17 verifikationer</span><h2>Bokföring och T-konton</h2><p>Öva kontering med BAS-konton, moms, maskiner och avskrivning. Följ saldon och skapa rapporterna.</p><button class="primary" type="button" data-block="bokforing">Öppna bokföringen</button><p class="small">Den befintliga övningen med moms. Tentans separata 1A utan moms är ännu inte tillagd.</p></section>
+  <section class="block-card planned"><span class="block-status">Utformas senare</span><h2>Balansräkning och resultaträkning</h2><p>Tillgångar, eget kapital, skulder och resultatets koppling till balansräkningen. Uppgift 1B och delar av 1C.</p></section>
+  <section class="block-card planned"><span class="block-status">Utformas senare</span><h2>Periodisering och avskrivning</h2><p>Fördela inkomster och utgifter mellan perioder och följ en maskins värde år för år. Uppgift 1D.</p></section>
+  <section class="block-card"><span class="block-status">Tillgängligt · 6 analyser, 24 deluppgifter</span><h2>Finansiella nyckeltal</h2><p>Träna på räntabilitet, nettovinstmarginal, kassalikviditet och soliditet 1 enligt anvisningarna i 2D.</p><button class="primary" type="button" data-block="nyckeltal">Öppna räkenskapsanalysen</button></section>
+  <section class="block-card planned"><span class="block-status">Utformas senare</span><h2>Finansiering, kassaflöde och risk</h2><p>Kapitalbehov, aktiekapital, nyemission, lån och kassaflödets tre delar. Delar av 1C och uppgift 2B.</p></section>
+  <section class="block-card planned"><span class="block-status">Utformas senare</span><h2>Ekonomistyrning och budget</h2><p>Budget, ansvarsenheter, internredovisning och balanserat styrkort. Uppgift 2C.</p></section>
+  <section class="block-card planned"><span class="block-status">Utformas senare</span><h2>Årsredovisning, regler och ansvar</h2><p>Bokslut, noter, revision, bolagsstämma, skatter och avgifter. Uppgift 2A och begreppsfrågorna.</p></section>
+ </div>
+</section>
+<div id="booking-app" hidden>
+<header class="masthead"><div><p class="small">Bokföring steg för steg</p><h1>T-konton</h1></div><div class="teacher-actions"><button type="button" data-home>Ämnesmeny</button><span id="progress" class="small tabular"></span><button class="primary" id="teacher" type="button">Till magistern</button></div></header>
 <main class="workspace">
  <div class="board-heading"><div><h2 id="board-title">Dina T-konton</h2><p id="board-detail"></p></div><span class="legend" id="legend" hidden>Senaste verifikationen</span></div>
  <section id="report" class="report" hidden aria-live="polite"></section>
  <section id="ledgers" class="ledger-grid" aria-label="T-konton med verifikationer och saldon"></section>
  <footer class="assumptions small">Övning i ett aktiebolag. Faktureringsmetoden och full avdragsrätt för 25 % moms. Hyran är momsfri i exemplet. Maskinen aktiveras och skrivs av linjärt över fem år, med restvärde noll och ett helt års avskrivning. Rapporterna visar resultat före inkomstskatt. <a href="https://www.bas.se/wp-content/uploads/2026/04/BAS_kontoplan_2026_v2.pdf" target="_blank" rel="noopener">Konton enligt BAS 2026</a>.</footer>
 </main>
+</div>
 <dialog id="lesson" aria-labelledby="lesson-title">
  <div class="modal-top"><div><p class="small" id="lesson-number">Hos magistern</p><h2 id="lesson-title"></h2></div><button class="close-modal" id="close-lesson" type="button" aria-label="Stäng uppgiften och visa T-kontona">×</button></div>
  <div class="modal-body">
@@ -37,9 +58,32 @@ dialog{border:0;border-radius:18px;padding:0;width:min(980px,calc(100% - 32px));
   <div class="entry-actions" id="entry-actions"><button class="primary" id="check" type="button">Kontrollera svaret</button><button id="show-answer" type="button">Visa facit</button><button class="primary" id="show-ledger" type="button" hidden>Visa T-kontona</button></div>
   <div id="report-action" hidden><button class="primary" id="create-report" type="button"></button></div>
  </div>
- <div class="modal-nav"><button id="previous" type="button">Föregående uppgift</button><label for="stage">Uppgift<select id="stage" aria-label="Välj uppgift eller rapport"></select></label></div>
+ <div class="modal-nav"><button type="button" data-home>Ämnesmeny</button><button id="previous" type="button">Föregående uppgift</button><label for="stage">Uppgift<select id="stage" aria-label="Välj uppgift eller rapport"></select></label></div>
 </dialog>
 <div id="account-picker" class="picker" hidden><label for="account-search">Välj eller sök konto</label><input id="account-search" type="search" placeholder="BAS-nummer eller kontonamn" autocomplete="off"><div id="picker-results" class="picker-results" aria-label="Sökresultat"></div></div>
+<div id="analysis-app" hidden>
+ <header class="masthead"><div><p class="small">Ämnesblock 4 · Uppgiftstyp 2D</p><h1>Finansiella nyckeltal</h1></div><div class="teacher-actions"><button type="button" data-home>Ämnesmeny</button><span id="analysis-progress" class="small"></span><button type="button" class="primary" id="analysis-teacher">Till magistern</button></div></header>
+ <main class="workspace analysis-layout">
+  <div class="analysis-note">Sex konstruerade övningar: en grundövning och fem extra. Siffrorna kommer inte från tentans BR och RR, som ännu saknas.</div>
+  <div class="analysis-controls"><label for="analysis-case">Välj räkenskapsanalys<select id="analysis-case"></select></label></div>
+  <p id="analysis-context"></p>
+  <section class="ratio-cards" id="analysis-metrics" aria-label="Fyra nyckeltal"></section>
+  <section id="analysis-solution" class="ratio-solution" hidden aria-live="polite"></section>
+  <section class="statement-grid" id="analysis-statements" aria-label="Balansräkning och resultaträkning"></section>
+  <div class="analysis-assumptions">Tentans anvisningar: endast banklån är långfristig skuld; alla andra skulder är kortfristiga. Använd utgående eget kapital och Försäljning som nettoomsättning. Räntabilitet och nettovinstmarginal använder resultat efter skatt. Belopp i kronor. Skattekostnaden är given i RR.</div>
+ </main>
+</div>
+<dialog id="ratio-lesson" class="ratio-dialog" aria-labelledby="ratio-title">
+ <div class="modal-top"><div><p class="small" id="ratio-number"></p><h2 id="ratio-title"></h2></div><button id="ratio-close" type="button" class="close-modal" aria-label="Stäng uppgiften och visa analysen">×</button></div>
+ <div class="modal-body ratio-dialog-grid">
+  <section class="statement-source" aria-label="Övningens underlag"><div class="statement-tabs"><button type="button" id="ratio-br-tab" aria-pressed="true">Balansräkning</button><button type="button" id="ratio-rr-tab" aria-pressed="false">Resultaträkning</button></div><div id="ratio-source"></div><div class="source-legend"><span class="numerator">Vald täljare</span><span class="denominator">Vald nämnare</span></div></section>
+  <section class="ratio-question"><p id="ratio-question" class="question"></p><div id="ratio-feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"><strong id="ratio-feedback-title"></strong><p id="ratio-feedback-detail"></p></div>
+   <div class="ratio-fields"><label for="ratio-numerator">1. Välj täljare<select id="ratio-numerator"></select></label><label for="ratio-denominator">2. Välj nämnare<select id="ratio-denominator"></select></label><label for="ratio-percent">3. Ditt svar i procent<input id="ratio-percent" type="text" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="Till exempel 12,50" aria-describedby="ratio-rounding"><span id="ratio-rounding" class="small">Avrunda till två decimaler vid behov. Negativa svar är möjliga.</span></label></div>
+   <div class="entry-actions"><button type="button" class="primary" id="ratio-check">Kontrollera svaret</button><button type="button" id="ratio-facit">Visa facit</button><button type="button" class="primary" id="ratio-show" hidden>Visa analysen</button></div><div id="ratio-answer" hidden></div>
+  </section>
+ </div>
+ <div class="modal-nav"><button type="button" data-home>Ämnesmeny</button><button type="button" id="ratio-previous">Föregående uppgift</button><label for="ratio-stage">Uppgift<select id="ratio-stage"></select></label></div>
+</dialog>
 <script>
 (()=>{
 'use strict';
@@ -154,7 +198,100 @@ $('previous').addEventListener('click',previousLesson);
 $('stage').addEventListener('change',()=>{state.step=Number($('stage').value);state.view=Math.min(state.step,state.posted);state.reportView='';renderBoard();renderLesson();save();});
 $('teacher').addEventListener('click',()=>{if(state.step<events.length&&state.view===state.step+1)state.step++;else if(state.step===events.length&&state.reportView==='balance')state.step++;openLesson();});
 $('create-report').addEventListener('click',()=>{state.reportView=state.step===events.length?'balance':'income';state.view=events.length;renderBoard();closeLesson();window.scrollTo({top:0,behavior:'instant'});});
-load();renderBoard();if(state.modal)openLesson();
+load();renderBoard();
+window.addEventListener('app:open-block',e=>{if(e.detail==='bokforing'&&state.modal)openLesson();});
+})();
+</script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),key='magistern-nyckeltal-v1';
+const fmt=n=>new Intl.NumberFormat('sv-SE',{maximumFractionDigits:2}).format(n===0?0:n),pct=n=>fmt(Math.round(n*100)/100)+' %';
+// Alla sex BR/RR är konstruerade övningsunderlag, inte återgivningar av tentan.
+const cases=[
+ {name:'Auto AB – grundövning',focus:'En grundläggande räkenskapsanalys med lager, kundfordringar och banklån.',fixed:500000,stock:100000,receivables:150000,bank:250000,equity:400000,loan:350000,suppliers:150000,taxes:100000,otherDebt:0,sales:2000000,purchases:1500000,otherCosts:160000,depreciation:100000,finIncome:10000,finCosts:50000,taxExpense:41200},
+ {name:'Verkstad AB – lager och likviditet',focus:'Ett stort lager ingår i omsättningstillgångarna men ska inte ingå i kassalikviditetens täljare.',fixed:600000,stock:400000,receivables:240000,bank:60000,equity:520000,loan:390000,suppliers:260000,taxes:65000,otherDebt:65000,sales:3000000,purchases:2100000,otherCosts:500000,depreciation:150000,finIncome:5000,finCosts:105000,taxExpense:30900},
+ {name:'Konsult AB – stark kassa',focus:'Ett företag utan varulager, med stora likvida medel och hög andel eget kapital.',fixed:150000,stock:0,receivables:300000,bank:550000,equity:700000,loan:100000,suppliers:80000,taxes:120000,otherDebt:0,sales:1800000,purchases:0,otherCosts:1350000,depreciation:30000,finIncome:15000,finCosts:10000,taxExpense:87550},
+ {name:'Handel AB – hög skuldsättning',focus:'Skilj banklånet från kortfristiga skulder och jämför lönsamhet med kapitalstruktur.',fixed:400000,stock:600000,receivables:350000,bank:150000,equity:300000,loan:600000,suppliers:450000,taxes:100000,otherDebt:50000,sales:4000000,purchases:3200000,otherCosts:400000,depreciation:80000,finIncome:10000,finCosts:130000,taxExpense:41200},
+ {name:'Tillverkning AB – räntekostnader',focus:'Rörelseresultatet skiljer sig från resultatet efter finansiella poster och skatt.',fixed:1200000,stock:300000,receivables:400000,bank:100000,equity:800000,loan:700000,suppliers:350000,taxes:100000,otherDebt:50000,sales:5000000,purchases:3400000,otherCosts:1000000,depreciation:200000,finIncome:20000,finCosts:220000,taxExpense:41200},
+ {name:'Service AB – förlustår',focus:'Ett negativt resultat ger negativa lönsamhetsmått. Likviditet och soliditet kan ändå vara positiva.',fixed:250000,stock:50000,receivables:125000,bank:75000,equity:150000,loan:200000,suppliers:100000,taxes:50000,otherDebt:0,sales:1000000,purchases:200000,otherCosts:780000,depreciation:50000,finIncome:2000,finCosts:22000,taxExpense:0}
+];
+const metrics=[
+ {name:'Räntabilitet på eget kapital',numerator:'netProfit',denominator:'equity',formula:'Resultat efter skatt / utgående eget kapital × 100',hint:'Använd nettovinsten efter skatt och utgående eget kapital. Använd inte genomsnittligt eget kapital i denna tentauppgift.',tab:'rr'},
+ {name:'Nettovinstmarginal',numerator:'netProfit',denominator:'sales',formula:'Resultat efter skatt / Försäljning × 100',hint:'Använd resultatet efter skatt och raden Försäljning som nettoomsättning.',tab:'rr'},
+ {name:'Kassalikviditet',numerator:'quickAssets',denominator:'currentLiabilities',formula:'(Bank + kundfordringar) / kortfristiga skulder × 100',hint:'Räkna inte med varulagret. Endast banklånet är långfristigt; alla övriga skulder är kortfristiga.',tab:'br'},
+ {name:'Soliditet 1',numerator:'equity',denominator:'assets',formula:'Eget kapital / balansomslutning × 100',hint:'Använd eget kapital och summan av tillgångarna. Inga obeskattade reserver ingår i dessa övningar.',tab:'br'}
+];
+const options=[['netProfit','Resultat efter skatt'],['beforeTax','Resultat före skatt'],['operating','Rörelseresultat'],['sales','Försäljning'],['equity','Utgående eget kapital'],['assets','Balansomslutning'],['quickAssets','Bank + kundfordringar'],['currentAssets','Alla omsättningstillgångar, inklusive lager'],['currentLiabilities','Kortfristiga skulder'],['allLiabilities','Alla skulder, inklusive banklån'],['loan','Banklån'],['bank','Bank'],['finIncome','Finansiella intäkter'],['finCosts','Finansiella kostnader']];
+const labels=Object.fromEntries(options);
+const sourceRows={netProfit:['netProfit'],beforeTax:['beforeTax'],operating:['operating'],sales:['sales'],equity:['equity'],assets:['assets'],quickAssets:['bank','receivables'],currentAssets:['stock','receivables','bank'],currentLiabilities:['suppliers','taxes','otherDebt'],allLiabilities:['loan','suppliers','taxes','otherDebt'],loan:['loan'],bank:['bank'],finIncome:['finIncome'],finCosts:['finCosts']};
+let state={version:1,caseIndex:0,metricIndex:0,modal:true,drafts:{},completed:{},view:''};
+let correct=false,facit=false,sourceTab='rr';
+function currentKey(){return state.caseIndex+'-'+state.metricIndex;}
+function draft(){const k=currentKey();if(!state.drafts[k])state.drafts[k]={numerator:'',denominator:'',percent:''};return state.drafts[k];}
+function data(index=state.caseIndex){const c=cases[index],assets=c.fixed+c.stock+c.receivables+c.bank,currentLiabilities=c.suppliers+c.taxes+c.otherDebt,operating=c.sales-c.purchases-c.otherCosts-c.depreciation,beforeTax=operating+c.finIncome-c.finCosts,netProfit=beforeTax-c.taxExpense;return {...c,assets,currentAssets:c.stock+c.receivables+c.bank,quickAssets:c.receivables+c.bank,currentLiabilities,allLiabilities:c.loan+currentLiabilities,operating,beforeTax,netProfit};}
+function expected(){const d=data(),m=metrics[state.metricIndex];return d[m.numerator]/d[m.denominator]*100;}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
+function load(){try{const p=JSON.parse(localStorage.getItem(key));if(p?.version!==1||!Number.isInteger(p.caseIndex)||p.caseIndex<0||p.caseIndex>=cases.length||!Number.isInteger(p.metricIndex)||p.metricIndex<0||p.metricIndex>=metrics.length)return;state.caseIndex=p.caseIndex;state.metricIndex=p.metricIndex;state.modal=p.modal!==false;for(let c=0;c<cases.length;c++)for(let m=0;m<metrics.length;m++){const k=c+'-'+m,r=p.drafts?.[k];if(r&&typeof r==='object')state.drafts[k]={numerator:labels[r.numerator]?r.numerator:'',denominator:labels[r.denominator]?r.denominator:'',percent:typeof r.percent==='string'?r.percent.slice(0,20):''};if(['correct','facit'].includes(p.completed?.[k]))state.completed[k]=p.completed[k];}if(typeof p.view==='string'&&state.completed[p.view])state.view=p.view;}catch{}}
+function highlights(numerator,denominator){return {n:new Set(sourceRows[numerator]||[]),d:new Set(sourceRows[denominator]||[])};}
+function table(type,index=state.caseIndex,numerator='',denominator=''){
+ const d=data(index),mark=highlights(numerator,denominator);
+ const rows=type==='br'?[
+  ['Tillgångar',null,'section'],['Anläggningstillgångar',d.fixed,'fixed'],['Varulager',d.stock,'stock'],['Kundfordringar',d.receivables,'receivables'],['Bank',d.bank,'bank'],['Summa tillgångar',d.assets,'assets','total'],['Eget kapital och skulder',null,'section'],['Eget kapital, utgående',d.equity,'equity'],['Banklån',d.loan,'loan'],['Leverantörsskulder',d.suppliers,'suppliers'],['Skatteskulder',d.taxes,'taxes'],['Övriga skulder',d.otherDebt,'otherDebt'],['Summa eget kapital och skulder',d.equity+d.loan+d.currentLiabilities,'financing','total']
+ ]:[['Försäljning',d.sales,'sales'],['Varukostnad',-d.purchases,'purchases'],['Övriga rörelsekostnader',-d.otherCosts,'otherCosts'],['Avskrivningar',-d.depreciation,'depreciation'],['Rörelseresultat',d.operating,'operating','total'],['Finansiella intäkter',d.finIncome,'finIncome'],['Finansiella kostnader',-d.finCosts,'finCosts'],['Resultat före skatt',d.beforeTax,'beforeTax','total'],['Skatt, given i uppgiften',-d.taxExpense,'taxExpense'],['Resultat efter skatt',d.netProfit,'netProfit','total']];
+ return `<section class="statement"><h3>${type==='br'?'Balansräkning':'Resultaträkning'}</h3><table><thead><tr><th scope="col">Post</th><th scope="col">Kr</th></tr></thead><tbody>${rows.map(([name,value,id,total])=>value===null?`<tr class="statement-section"><th colspan="2">${name}</th></tr>`:`<tr data-source-row="${id}" data-source-value="${value===0?0:value}" class="${total?'statement-total ':''}${mark.n.has(id)&&mark.d.has(id)?'selected-both':mark.n.has(id)?'selected-numerator':mark.d.has(id)?'selected-denominator':''}"><${total?'th':'td'}>${name}</${total?'th':'td'}><td>${fmt(value)}</td></tr>`).join('')}</tbody></table>${type==='br'?'<p class="small">Eget kapital är utgående och inkluderar årets resultat. Endast banklånet är långfristigt.</p>':''}</section>`;
+}
+function interpretation(value,index=state.metricIndex){if(index===0)return `Resultatet efter skatt motsvarar ${pct(value)} av utgående eget kapital.`;if(index===1)return value>=0?`Av 100 kr i försäljning återstår ${fmt(value)} kr i vinst efter skatt.`:`Förlusten efter skatt är ${fmt(Math.abs(value))} kr per 100 kr i försäljning.`;if(index===2)return `Bank och kundfordringar motsvarar ${pct(value)} av de kortfristiga skulderna. Lagret är inte med i täljaren.`;return `Eget kapital finansierar ${pct(value)} av företagets tillgångar.`;}
+function solution(c=state.caseIndex,m=state.metricIndex){const d=data(c),def=metrics[m],value=d[def.numerator]/d[def.denominator]*100;return `<h3>${def.name}: ${pct(value)}</h3><p>${def.formula}</p><p class="calculation">${fmt(d[def.numerator])} / ${fmt(d[def.denominator])} × 100 = ${pct(value)}</p><p>${interpretation(value,m)}</p>${m===2?`<p class="small">Täljare: Bank ${fmt(d.bank)} + kundfordringar ${fmt(d.receivables)}. Nämnare: leverantörsskulder ${fmt(d.suppliers)} + skatteskulder ${fmt(d.taxes)} + övriga skulder ${fmt(d.otherDebt)}. Banklån ${fmt(d.loan)} räknas bort.</p>`:''}`;}
+function renderSources(){const r=draft();$('ratio-br-tab').setAttribute('aria-pressed',String(sourceTab==='br'));$('ratio-rr-tab').setAttribute('aria-pressed',String(sourceTab==='rr'));$('ratio-source').innerHTML=table(sourceTab,state.caseIndex,r.numerator,r.denominator);}
+function renderOverview(){
+ $('analysis-case').value=String(state.caseIndex);$('analysis-context').textContent=cases[state.caseIndex].focus;$('analysis-progress').textContent=`${Object.keys(state.completed).length} av 24 deluppgifter genomgångna`;
+ $('analysis-metrics').innerHTML=metrics.map((m,i)=>{const k=state.caseIndex+'-'+i,d=data(),done=state.completed[k],v=d[m.numerator]/d[m.denominator]*100;return `<button class="ratio-card" type="button" data-metric="${i}">${m.name}<span>${done?pct(v):'Öva'}</span><small>${done==='correct'?'Rätt beräknat':done==='facit'?'Facit använt':'Välj poster, beräkna och tolka'}</small></button>`;}).join('');
+ const viewMatches=state.view.startsWith(state.caseIndex+'-')&&state.completed[state.view],m=viewMatches?Number(state.view.split('-')[1]):-1,def=metrics[m];
+ $('analysis-solution').hidden=!viewMatches;$('analysis-solution').innerHTML=viewMatches?solution(state.caseIndex,m):'';
+ $('analysis-statements').innerHTML=table('br',state.caseIndex,def?.numerator||'',def?.denominator||'')+table('rr',state.caseIndex,def?.numerator||'',def?.denominator||'');
+}
+function showFeedback(kind,title,detail){$('ratio-feedback').dataset.kind=kind;$('ratio-feedback-title').textContent=title;$('ratio-feedback-detail').textContent=detail;}
+function reset(){correct=false;facit=false;$('ratio-show').hidden=true;$('ratio-answer').hidden=true;$('ratio-percent').removeAttribute('aria-invalid');showFeedback('neutral','Din tur att analysera','Välj rätt poster i underlaget och beräkna procenttalet. Kontrollera sedan svaret.');}
+function renderLesson(){
+ const c=cases[state.caseIndex],m=metrics[state.metricIndex],r=draft();sourceTab=m.tab;
+ $('ratio-number').textContent=`Hos magistern · Övning ${state.caseIndex+1} av 6 · Deluppgift ${state.metricIndex+1} av 4`;
+ $('ratio-title').textContent=m.name;$('ratio-question').textContent=c.name+'. '+m.hint;
+ for(const [id,value] of [['ratio-numerator',r.numerator],['ratio-denominator',r.denominator]]){$(id).innerHTML='<option value="">Välj post eller summa</option>'+options.map(([k,label])=>`<option value="${k}">${label}</option>`).join('');$(id).value=value;}
+ $('ratio-percent').value=r.percent;$('ratio-percent').setAttribute('inputmode','text');reset();renderSources();
+ $('ratio-previous').disabled=state.caseIndex===0&&state.metricIndex===0;
+ $('ratio-stage').innerHTML=cases.map((c,i)=>`<optgroup label="${c.name}">${metrics.map((m,j)=>`<option value="${i}-${j}">${i+1}.${j+1} ${m.name}</option>`).join('')}</optgroup>`).join('');$('ratio-stage').value=currentKey();
+}
+function open(){state.modal=true;renderOverview();renderLesson();if(!$('ratio-lesson').open)$('ratio-lesson').showModal();save();}
+function close(){state.modal=false;$('ratio-lesson').close();save();$('analysis-teacher').focus();}
+function parsePercent(raw){const v=raw.trim().replace(/\s/g,'').replace(/%$/,'').replace(/^−/,'-');if(!/^-?\d+(?:[,.]\d{1,2})?$/.test(v))return null;const n=Number(v.replace(',','.'));return Number.isFinite(n)?n:null;}
+function check(){const r=draft(),value=parsePercent(r.percent),rounded=Math.round(expected()*100)/100,m=metrics[state.metricIndex],posts=r.numerator===m.numerator&&r.denominator===m.denominator;correct=posts&&value!==null&&Math.abs(value-rounded)<=.005001;$('ratio-show').hidden=!correct;$('ratio-percent').setAttribute('aria-invalid',String(value===null||Math.abs((value??0)-rounded)>.005001));
+ if(correct){showFeedback('correct','RÄTT SVAR!','Du har valt rätt täljare och nämnare och räknat rätt. Välj ”Visa analysen” för att se uträkningen och de använda posterna.');$('ratio-answer').innerHTML=solution();$('ratio-answer').hidden=false;}
+ else showFeedback('incorrect','INTE RÄTT ÄNNU',!r.numerator||!r.denominator?'Välj både täljare och nämnare.':value===null?'Skriv procenttalet med högst två decimaler. Exempel: 12,50 eller −5 med vanligt minustecken (-).':!posts?'Kontrollera vilka poster som ska stå i täljare och nämnare. Följ tentans anvisningar.':'Kontrollera divisionen och multiplicera med 100. Avrunda till två decimaler vid behov.');save();}
+function show(){if(!correct&&!facit)return;state.completed[currentKey()]=correct?'correct':'facit';state.view=currentKey();renderOverview();close();window.scrollTo({top:0,behavior:'instant'});}
+function go(c,m){state.caseIndex=c;state.metricIndex=m;state.view='';open();}
+$('analysis-case').innerHTML=cases.map((c,i)=>`<option value="${i}">${i+1}. ${c.name}</option>`).join('');
+$('analysis-case').addEventListener('change',()=>go(Number($('analysis-case').value),0));
+$('analysis-metrics').addEventListener('click',e=>{const b=e.target.closest('[data-metric]');if(b)go(state.caseIndex,Number(b.dataset.metric));});
+$('analysis-teacher').addEventListener('click',()=>{if(state.view===currentKey()){if(state.metricIndex<3)state.metricIndex++;else if(state.caseIndex<cases.length-1){state.caseIndex++;state.metricIndex=0;}}open();});
+for(const [id,field] of [['ratio-numerator','numerator'],['ratio-denominator','denominator']])$(id).addEventListener('change',()=>{draft()[field]=$(id).value;reset();renderSources();save();});
+$('ratio-percent').addEventListener('input',()=>{draft().percent=$('ratio-percent').value.slice(0,20);reset();save();});
+$('ratio-br-tab').addEventListener('click',()=>{sourceTab='br';renderSources();});$('ratio-rr-tab').addEventListener('click',()=>{sourceTab='rr';renderSources();});
+$('ratio-check').addEventListener('click',check);
+$('ratio-facit').addEventListener('click',()=>{facit=true;$('ratio-answer').innerHTML=solution();$('ratio-answer').hidden=false;$('ratio-show').hidden=false;showFeedback('answer','FACIT','Jämför posterna och uträkningen med ditt förslag. Välj ”Visa analysen” för att gå vidare.');});
+$('ratio-show').addEventListener('click',show);$('ratio-close').addEventListener('click',close);
+$('ratio-lesson').addEventListener('cancel',e=>{e.preventDefault();close();});
+$('ratio-stage').addEventListener('change',()=>{const [c,m]=$('ratio-stage').value.split('-').map(Number);go(c,m);});
+$('ratio-previous').addEventListener('click',()=>{let c=state.caseIndex,m=state.metricIndex-1;if(m<0){c--;m=3;}go(Math.max(0,c),m);});
+load();renderOverview();
+window.addEventListener('app:open-block',e=>{if(e.detail==='nyckeltal'){renderOverview();if(state.modal)open();}});
+})();
+</script>
+<script>
+(()=>{
+function route(){const block=location.hash.slice(1),booking=block==='bokforing',analysis=block==='nyckeltal';for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();document.getElementById('home-app').hidden=booking||analysis;document.getElementById('booking-app').hidden=!booking;document.getElementById('analysis-app').hidden=!analysis;document.title=booking?'T-konton – Hos magistern':analysis?'Finansiella nyckeltal – Hos magistern':'Hos magistern – ekonomiträning';window.scrollTo({top:0,behavior:'instant'});if(booking||analysis)window.dispatchEvent(new CustomEvent('app:open-block',{detail:block}));}
+document.addEventListener('click',e=>{const home=e.target.closest('[data-home]'),block=e.target.closest('[data-block]');if(home)location.hash='';else if(block)location.hash=block.dataset.block;});
+window.addEventListener('hashchange',route);route();
 })();
 </script>
 </body>
