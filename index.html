@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Öva bokföring med magistern, BAS-konton och T-konton. Skapa balansräkning och resultaträkning.">
+<meta name="description" content="Träna bokföring, finansiella nyckeltal och årsredovisning hos magistern. Interaktiva uppgifter med rättning, facit och förklaringar.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
 <title>Hos magistern – ekonomiträning</title>
 <style>
@@ -20,6 +20,9 @@ dialog{border:0;border-radius:18px;padding:0;width:min(980px,calc(100% - 32px));
 </style>
 <style>
 .statement table{table-layout:fixed}.statement th:first-child:not([colspan]){width:65%}.statement td:first-child,.statement th:first-child{overflow-wrap:anywhere}.statement-tabs{flex-wrap:wrap}
+.rules-test,.rules-review,.rules-sources{max-width:1100px;background:white;border:1px solid var(--line);border-radius:12px;padding:1.3rem;display:grid;gap:1rem}.rules-test{grid-template-columns:minmax(0,1fr) auto;align-items:center}.rules-test p{margin-top:.4rem}.rules-review h3{margin-top:.5rem}.rules-options{border:0;padding:0;margin:0;display:grid;gap:.7rem;min-width:0}.rules-choice{display:flex;align-items:flex-start;gap:.8rem;border:1px solid var(--line);border-radius:10px;padding:.9rem;cursor:pointer;background:#fff}.rules-choice:has(input:checked){background:#e8f4ee;border-color:var(--green)}.rules-choice input{width:22px;height:22px;min-height:0;flex:0 0 22px;margin:.15rem 0 0;accent-color:var(--green)}.rules-choice span{overflow-wrap:anywhere}.rules-match{display:grid;gap:.85rem}.rules-match label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:.75rem}.rules-match label span{font-weight:600;overflow-wrap:anywhere}.rules-match select{min-width:0}.rules-explanations{display:grid;gap:.8rem}.explanation{border:1px solid var(--line);border-left:5px solid #8aaba0;border-radius:8px;padding:.85rem;display:grid;gap:.3rem;overflow-wrap:anywhere}.explanation[data-answer="correct"]{border-left-color:#158146;background:#edf8f1}.explanation[data-answer="incorrect"]{border-left-color:#bc3f32;background:#fff6f3}.explanation .answer-status{font-size:.875rem;font-weight:650}.rules-result-list{display:grid;gap:.5rem;padding-left:1.2rem}.rules-sources summary{font-weight:650;cursor:pointer}.rules-sources ul{padding-left:1.2rem;display:grid;gap:.5rem}.rules-sources a,.question-source a{color:var(--green)}.rules-score{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:750}.question-source{font-size:.875rem;overflow-wrap:anywhere}
+.modal-top>div{min-width:0}.modal-top h2{overflow-wrap:anywhere;hyphens:auto}.modal-top .close-modal{flex-shrink:0}
+@media(max-width:700px){.rules-test{grid-template-columns:1fr}.rules-match label{grid-template-columns:1fr}.rules-review,.rules-test,.rules-sources{padding:1rem}.rules-choice{padding:.75rem}}
 </style>
 </head>
 <body>
@@ -32,7 +35,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(980px,calc(100% - 32px));
   <section class="block-card"><span class="block-status">Tillgängligt · 6 analyser, 24 deluppgifter</span><h2>Finansiella nyckeltal</h2><p>Träna på räntabilitet, nettovinstmarginal, kassalikviditet och soliditet 1 enligt anvisningarna i 2D.</p><button class="primary" type="button" data-block="nyckeltal">Öppna räkenskapsanalysen</button></section>
   <section class="block-card planned"><span class="block-status">Utformas senare</span><h2>Finansiering, kassaflöde och risk</h2><p>Kapitalbehov, aktiekapital, nyemission, lån och kassaflödets tre delar. Delar av 1C och uppgift 2B.</p></section>
   <section class="block-card planned"><span class="block-status">Utformas senare</span><h2>Ekonomistyrning och budget</h2><p>Budget, ansvarsenheter, internredovisning och balanserat styrkort. Uppgift 2C.</p></section>
-  <section class="block-card planned"><span class="block-status">Utformas senare</span><h2>Årsredovisning, regler och ansvar</h2><p>Bokslut, noter, revision, bolagsstämma, skatter och avgifter. Uppgift 2A och begreppsfrågorna.</p></section>
+  <section class="block-card"><span class="block-status">Tillgängligt · 18 frågor och blandat test</span><h2>Årsredovisning, regler och ansvar</h2><p>Träna begrepp, matcha rapporter och lös korta situationer om regler, granskning och ägaransvar.</p><button class="primary" type="button" data-block="arsredovisning">Öppna kunskapstestet</button></section>
  </div>
 </section>
 <div id="booking-app" hidden>
@@ -83,6 +86,28 @@ dialog{border:0;border-radius:18px;padding:0;width:min(980px,calc(100% - 32px));
   </section>
  </div>
  <div class="modal-nav"><button type="button" data-home>Ämnesmeny</button><button type="button" id="ratio-previous">Föregående uppgift</button><label for="ratio-stage">Uppgift<select id="ratio-stage"></select></label></div>
+</dialog>
+<section id="rules-app" hidden>
+ <header class="masthead"><div><p class="small">Ämnesblock 7 · Begrepp och tillämpning</p><h1>Årsredovisning, regler och ansvar</h1></div><div class="teacher-actions"><button type="button" data-home>Ämnesmeny</button><span id="rules-progress" class="small"></span><button type="button" class="primary" id="rules-teacher" disabled>Till magistern</button></div></header>
+ <main class="workspace">
+  <div class="home-intro"><h2>Förstå reglerna bakom siffrorna</h2><p>Öva sex frågor i taget. Varje svar följs av en förklaring till alternativen eller kopplingarna. Avsluta med de 18 frågorna i blandad ordning.</p><p class="small">Egna övningsfrågor utifrån tentans ämnen. Regler och källor kontrollerade 3 december 2026.</p></div>
+  <section class="block-grid" id="rules-groups" aria-label="Tre delar att öva"></section>
+  <section class="rules-test"><div><h2>Blandat övningstest</h2><p>Alla 18 frågor i blandad ordning. Ett poäng för rätt första svar på hela frågan. Facit och omförsök ger inga extra poäng.</p><p class="small" id="rules-test-state">Ingen godkändgräns används i övningstestet.</p></div><div class="entry-actions"><button type="button" class="primary" id="rules-test-start">Starta blandat test</button><button type="button" id="rules-test-resume" hidden>Fortsätt testet</button></div></section>
+  <section id="rules-result" class="rules-review" hidden aria-live="polite"></section>
+  <section id="rules-review" class="rules-review" hidden aria-live="polite"></section>
+  <details class="rules-sources"><summary>Källor och regelår</summary><p>Frågorna gäller grundprinciper för svenska företag, särskilt aktiebolag, med regelår 2026. Hållbarhetsfrågan behandlar rapportens syfte; den prövar inte storleksgränser eller övergångsregler.</p><ul id="rules-source-list"></ul></details>
+ </main>
+</section>
+<dialog id="rules-lesson" aria-labelledby="rules-title">
+ <div class="modal-top"><div><p class="small" id="rules-number"></p><h2 id="rules-title"></h2></div><button id="rules-close" type="button" class="close-modal" aria-label="Stäng frågan">×</button></div>
+ <div class="modal-body">
+  <p class="question" id="rules-question"></p><p id="rules-instruction" class="small"></p>
+  <div class="feedback" id="rules-feedback" role="status" aria-live="polite" aria-atomic="true"><strong id="rules-feedback-title"></strong><p id="rules-feedback-detail"></p></div>
+  <form id="rules-form" aria-label="Ditt svar"></form>
+  <div class="entry-actions"><button type="button" class="primary" id="rules-check">Kontrollera svaret</button><button type="button" id="rules-facit">Visa facit</button><button type="button" class="primary" id="rules-show" hidden>Visa genomgången</button></div>
+  <section id="rules-explanations" class="rules-explanations" hidden aria-label="Förklaringar till svaren"></section>
+ </div>
+ <div class="modal-nav"><button type="button" data-home>Ämnesmeny</button><button type="button" id="rules-previous">Föregående fråga</button><label for="rules-stage">Fråga<select id="rules-stage"></select></label></div>
 </dialog>
 <script>
 (()=>{
@@ -289,7 +314,159 @@ window.addEventListener('app:open-block',e=>{if(e.detail==='nyckeltal'){renderOv
 </script>
 <script>
 (()=>{
-function route(){const block=location.hash.slice(1),booking=block==='bokforing',analysis=block==='nyckeltal';for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();document.getElementById('home-app').hidden=booking||analysis;document.getElementById('booking-app').hidden=!booking;document.getElementById('analysis-app').hidden=!analysis;document.title=booking?'T-konton – Hos magistern':analysis?'Finansiella nyckeltal – Hos magistern':'Hos magistern – ekonomiträning';window.scrollTo({top:0,behavior:'instant'});if(booking||analysis)window.dispatchEvent(new CustomEvent('app:open-block',{detail:block}));}
+// Kunskapsfrågorna är egna undervisningsfrågor. Regelkontroll: 2026-12-03.
+'use strict';
+const $=id=>document.getElementById(id),storage='magistern-regler-v1';
+const groups=['Regler och principer','Rapporter och granskning','Ägare och ansvar'];
+const sources={
+ bfn:{title:'BFN – allmänna bokföringsfrågor',url:'https://www.bfn.se/fragor-och-svar/bokforing/allmanna-bokforingsfragor/'},
+ bfl:{title:'Bokföringslagen, särskilt 4 och 6 kap.',url:'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bokforingslag-19991078_sfs-1999-1078/'},
+ arl:{title:'Årsredovisningslagen, särskilt 1–3, 5 och 6 kap.',url:'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/'},
+ abl:{title:'Aktiebolagslagen, särskilt 7, 9, 13 och 17 kap.',url:'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktiebolagslag-2005551_sfs-2005-551/'},
+ tax:{title:'Skatteverket – aktiebolag och bolagsskatt',url:'https://www.skatteverket.se/foretag/drivaforetag/foretagsformer/aktiebolag.4.5c13cb6b1198121ee8580002546.html'},
+ employer:{title:'Skatteverket – arbetsgivaravgifter',url:'https://www.skatteverket.se/foretag/arbetsgivare/arbetsgivaravgifterochskatteavdrag/socialavgifter.4.233f91f71260075abe8800020817.html'},
+ social:{title:'Skatteverket – socialavgifter och socialförsäkring',url:'https://www4.skatteverket.se/rattsligvagledning/edition/2026.10/1232.html'},
+ sustainability:{title:'BFN – hållbarhetsrapportering',url:'https://www.bfn.se/redovisningsregler/hallbarhetsrapportering/'},
+ meeting:{title:'Bolagsverket – dagordning för årsstämma',url:'https://bolagsverket.se/foretag/aktiebolag/drivaaktiebolag/tabeslutiaktiebolaget/bolagsstamma/dagordningforbolagsstamman.557.html'},
+ discharge:{title:'Revisorsinspektionen – ägare och ansvarsfrihet',url:'https://www.revisorsinspektionen.se/om-revision/agaremedlemmar/'},
+ dividend:{title:'Bolagsverket – beslut om vinstutdelning',url:'https://bolagsverket.se/foretag/aktiebolag/drivaaktiebolag/vinstutdelning/beslutpaarsstammaomvinstutdelning.693.html'}
+};
+// Alternativ: id, text, rätt/fel, förklaring. Matchning: id, begrepp, rätt val, förklaring.
+const questions=[
+ {id:'r1',group:0,type:'single',title:'Extern redovisning',text:'Vilket är ett huvudsyfte med extern redovisning, även kallad affärsredovisning?',sources:['arl','bfl'],options:[
+ ['a','Att enbart planera nästa veckas arbetspass.',false,'Arbetspass hör till den interna verksamhetsplaneringen.'],
+ ['b','Att ge exempelvis ägare och långivare information om företagets resultat och ekonomiska ställning.',true,'Externa intressenter behöver kunna bedöma företagets ekonomi.'],
+ ['c','Att garantera att företaget alltid går med vinst.',false,'Redovisningen beskriver ekonomin; den garanterar inte lönsamhet.'],
+ ['d','Att ersätta alla skatteregler.',false,'Redovisning och beskattning har skilda regler och syften.']]},
+ {id:'r2',group:0,type:'single',title:'Civillagstiftning',text:'Vad avses främst med civillagstiftning i kursens modell för extern redovisning?',sources:['bfl','arl'],options:[
+ ['a','Endast regler om hur mycket skatt företaget ska betala.',false,'Detta beskriver skattelagstiftningens område.'],
+ ['b','Företagets frivilliga reklampolicy.',false,'En intern policy är inte lagstiftning.'],
+ ['c','Lagar som ställer krav på bokföring och finansiell rapportering, till exempel BFL och ÅRL.',true,'Bokföringslagen och årsredovisningslagen ger centrala redovisningskrav.']]},
+ {id:'r3',group:0,type:'single',title:'God redovisningssed',text:'Vilket påstående beskriver god redovisningssed bäst?',sources:['bfn'],options:[
+ ['a','Tillämplig lag, normgivning och etablerad praxis av god kvalitet vägleder redovisningen.',true,'BFN:s normgivning är viktig när lagarnas redovisningskrav tillämpas.'],
+ ['b','Varje företag får välja den metod som ger högst vinst, oavsett regler.',false,'Resultatet får inte styra metodvalet i strid med tillämpliga regler.'],
+ ['c','God redovisningssed betyder bara att skatten betalats i tid.',false,'Begreppet gäller hur redovisningen ska utföras och presenteras.']]},
+ {id:'r4',group:0,type:'multi',title:'Redovisning och skatt',text:'Vilka påståenden om redovisning och skattelagstiftning är riktiga? Välj alla som stämmer.',sources:['bfn','tax'],options:[
+ ['a','Skattelagstiftningen styr hur det skattemässiga resultatet och skatten bestäms.',true,'Skattereglerna används vid beskattningen.'],
+ ['b','Redovisat resultat kan behöva justeras för att få fram det skattemässiga resultatet.',true,'Redovisning och beskattning följer inte alltid samma behandling.'],
+ ['c','Ett företag kan bortse från redovisningsregler om skatten blir rätt.',false,'Bokförings- och rapporteringskraven gäller ändå.'],
+ ['d','Skattemässigt resultat och redovisat resultat måste alltid vara identiska.',false,'Skillnader kan uppkomma, exempelvis när avdragsregler skiljer sig från redovisningen.']]},
+ {id:'r5',group:0,type:'single',title:'Årsbokslut eller årsredovisning',text:'Vilket påstående om årsbokslut och årsredovisning är riktigt?',sources:['bfl','arl'],options:[
+ ['a','Ett årsbokslut är samma sak som en revisionsberättelse.',false,'Revisionsberättelsen är revisorns rapport efter granskning.'],
+ ['b','Årsbokslut består av RR och BR. En årsredovisning omfattar även noter och förvaltningsberättelse.',true,'Vilken avslutningsform som krävs beror bland annat på företagsform och storlek. Ytterligare upplysningskrav kan finnas.'],
+ ['c','Alla företag får fritt välja att enbart göra en kassabok.',false,'Den löpande bokföringen måste avslutas enligt de regler som gäller för företaget.']]},
+ {id:'r6',group:0,type:'multi',title:'Skatter och sociala avgifter – 2026',text:'Vilka påståenden är riktiga för svenska aktiebolag? Välj alla som stämmer.',sources:['tax','employer','social'],options:[
+ ['a','Den svenska bolagsskattesatsen är 20,6 procent på det skattemässiga överskottet.',true,'Det är bolagsskattesatsen för regelåret 2026.'],
+ ['b','Arbetsgivaravgifter är normalt kopplade till ersättning för arbete.',true,'Avgifterna gäller avgiftspliktig arbetsersättning, inte företagets vinst.'],
+ ['c','Socialavgifter bidrar till finansieringen av socialförsäkringen.',true,'Socialavgifterna har en koppling till socialförsäkringssystemet.'],
+ ['d','Arbetsgivaravgifter och bolagsskatt är samma avgift på samma underlag.',false,'De har olika underlag och funktion.']]},
+ {id:'r7',group:1,type:'match',title:'Årsredovisningens delar',text:'Koppla varje beskrivning till rätt del av årsredovisningen.',sources:['arl'],choices:[['br','Balansräkning'],['rr','Resultaträkning'],['notes','Noter'],['management','Förvaltningsberättelse']],pairs:[
+ ['position','Visar tillgångar, eget kapital och skulder på balansdagen.','br','BR beskriver företagets ställning vid en viss tidpunkt.'],
+ ['performance','Visar periodens intäkter, kostnader och resultat.','rr','RR beskriver utvecklingen under en period.'],
+ ['details','Kompletterar poster och redovisningsprinciper med upplysningar.','notes','Noter hjälper läsaren att förstå redovisningens poster och principer.'],
+ ['overview','Ger en översikt av verksamheten och viktiga förhållanden.','management','Förvaltningsberättelsen sätter räkenskaperna i sitt sammanhang.']]},
+ {id:'r8',group:1,type:'single',title:'Var hör upplysningen hemma?',text:'Läsaren vill veta vilken avskrivningsprincip företaget använder för maskiner. Var hör en upplysning om denna redovisningsprincip normalt hemma?',sources:['arl'],options:[
+ ['a','Enbart som ett belopp på raden Maskiner i balansräkningen.',false,'Balansposten visar värdet men förklarar inte i sig vilken avskrivningsprincip som används.'],
+ ['b','Enbart som årets avskrivningskostnad i resultaträkningen.',false,'Kostnadsbeloppet visar effekten under året, inte hela redovisningsprincipen.'],
+ ['c','I noterna.',true,'Notupplysningar omfattar tillämpade redovisningsprinciper.']]},
+ {id:'r9',group:1,type:'multi',title:'Förvaltningsberättelsen',text:'Vad hör hemma i förvaltningsberättelsen? Välj alla riktiga alternativ.',sources:['arl'],options:[
+ ['a','En översikt av utvecklingen av verksamheten och relevanta förhållanden.',true,'Förvaltningsberättelsen beskriver verksamheten och dess utveckling.'],
+ ['b','Väsentliga händelser under räkenskapsåret.',true,'Viktiga händelser kan behöva förklaras för att läsaren ska förstå ekonomin.'],
+ ['c','En fullständig lista över varje kvitto och varje bokföringsrad.',false,'Detaljunderlagen hör till bokföringen, inte en sådan fullständig uppräkning i förvaltningsberättelsen.'],
+ ['d','Revisorns eget uttalande om ansvarsfrihet.',false,'Revisorns uttalande finns i revisionsberättelsen.']]},
+ {id:'r10',group:1,type:'single',title:'Revisionsberättelsen',text:'Ett aktiebolag har en auktoriserad revisor. Vad är revisionsberättelsens huvudsakliga funktion?',sources:['abl','discharge'],options:[
+ ['a','Att revisorn redovisar sin granskning och sina uttalanden till bolagsstämman.',true,'Revisorn granskar och lämnar uttalanden; bolagsstämman fattar besluten.'],
+ ['b','Att ersätta styrelsens ansvar för årsredovisningen.',false,'Styrelsens ansvar försvinner inte för att en revisor anlitas.'],
+ ['c','Att garantera att inga fel eller oegentligheter någonsin kan förekomma.',false,'Revision är inte en ovillkorlig garanti mot alla fel.']]},
+ {id:'r11',group:1,type:'single',title:'Hållbarhetsrapportens syfte – 2026',text:'Vilken beskrivning passar bäst för hållbarhetsrapporteringens syfte?',sources:['sustainability'],options:[
+ ['a','Att bara visa resultat efter skatt.',false,'Resultatet redovisas i RR; hållbarhetsinformation behandlar andra väsentliga frågor.'],
+ ['b','Att ge relevant och jämförbar information om bland annat miljö, sociala frågor och bolagsstyrning.',true,'Rapporteringen belyser hållbarhetsfrågor. Vilka företag som omfattas beror på gällande regler och övergångsbestämmelser.'],
+ ['c','Att ersätta både balansräkning och resultaträkning.',false,'Hållbarhetsrapportering ersätter inte de finansiella rapporterna.'],
+ ['d','Att intyga att företaget inte har någon negativ påverkan på omvärlden.',false,'Rapportering av påverkan är inte ett intyg om att negativ påverkan saknas.']]},
+ {id:'r12',group:1,type:'match',title:'Vem gör vad?',text:'Bolaget har både VD och auktoriserad revisor. Matcha uppgifterna med rätt ansvarig funktion.',sources:['arl','meeting','abl'],choices:[['board','Styrelsen och VD'],['auditor','Revisorn'],['meeting','Bolagsstämman']],pairs:[
+ ['prepare','Upprättar och undertecknar årsredovisningen.','board','Årsredovisningen är bolagsledningens ansvar; styrelseledamöterna och VD skriver under.'],
+ ['audit','Granskar och lämnar revisionsberättelse.','auditor','Revisorn granskar bland annat årsredovisningen och förvaltningen.'],
+ ['adopt','Beslutar att fastställa RR och BR.','meeting','Bolagsstämman fattar fastställelsebeslutet.']]},
+ {id:'r13',group:2,type:'multi',title:'Årsstämman',text:'Vilka beslut hör till årsstämman? Välj alla riktiga alternativ.',sources:['meeting'],options:[
+ ['a','Fastställande av resultat- och balansräkning.',true,'Årsstämman tar ställning till att fastställa räkningarna.'],
+ ['b','Disposition av årets vinst eller förlust.',true,'Stämman beslutar hur resultatet ska disponeras.'],
+ ['c','Ansvarsfrihet för styrelseledamöter och VD.',true,'Frågan om ansvarsfrihet behandlas på årsstämman.'],
+ ['d','Att själv skriva och underteckna revisorns revisionsberättelse.',false,'Revisionsberättelsen upprättas av revisorn.']]},
+ {id:'r14',group:2,type:'single',title:'Vad betyder ansvarsfrihet?',text:'Stämman beviljar styrelsen ansvarsfrihet. Vilken slutsats är riktig?',sources:['discharge'],options:[
+ ['a','Styrelsen får automatiskt immunitet mot alla framtida brottsmisstankar.',false,'Ansvarsfrihet innebär ingen allmän straffrättslig immunitet.'],
+ ['b','Bolagets möjlighet att kräva skadestånd för den behandlade förvaltningen begränsas som huvudregel, men undantag finns.',true,'Bland annat kan tidigare okända omständigheter påverka frågan.'],
+ ['c','Bolagets skulder till leverantörer upphör.',false,'Beslutet påverkar inte bolagets betalningsskyldighet till leverantörerna.']]},
+ {id:'r15',group:2,type:'match',title:'Bundet eller fritt eget kapital?',text:'Klassificera posterna i aktiebolagets eget kapital. Här är årets resultat en vinst.',sources:['arl'],choices:[['restricted','Bundet eget kapital'],['free','Fritt eget kapital']],pairs:[
+ ['share','Aktiekapital','restricted','Aktiekapital hör till bundet eget kapital.'],
+ ['reserve','Reservfond','restricted','Reservfonden är en bunden post.'],
+ ['retained','Balanserad vinst','free','Balanserad vinst hör till fritt eget kapital.'],
+ ['profit','Årets vinst','free','Årets vinst ingår i fritt eget kapital. Det betyder inte att den automatiskt kan delas ut.']]},
+ {id:'r16',group:2,type:'single',title:'Får hela vinsten delas ut?',text:'Bolaget har 50 000 kr i aktiekapital och 20 000 kr i fritt eget kapital, men ont om likvida medel. Ägaren vill dela ut hela det fria kapitalet. Vad är rätt bedömning?',sources:['dividend','abl'],options:[
+ ['a','20 000 kr måste alltid delas ut eftersom kapitalet är fritt.',false,'Fritt eget kapital innebär inte en automatisk skyldighet eller rätt att dela ut hela beloppet.'],
+ ['b','Aktiekapitalet kan användas som vanlig vinstutdelning om bankkontot räcker.',false,'Vanlig vinstutdelning får inte ta det bundna egna kapitalet i anspråk.'],
+ ['c','Utdelning kräver stämmobeslut och måste vara försvarlig bland annat med hänsyn till likviditet och risker.',true,'Det fria kapitalet sätter inte ensamt den tillåtna utdelningen; försiktighetsregeln måste också följas.']]},
+ {id:'r17',group:2,type:'single',title:'Moderbolag och dotterbolag',text:'A AB äger samtliga aktier och röster i B AB. Vilken beskrivning är riktig?',sources:['arl'],options:[
+ ['a','A AB är moderbolag och B AB är dotterbolag. Tillsammans ingår de i en koncern.',true,'Ägandet ger A bestämmande inflytande över B.'],
+ ['b','B AB är moderbolag eftersom det är det bolag som ägs av ett annat bolag.',false,'Det är tvärtom: moderbolaget har bestämmande inflytande över dotterbolaget.'],
+ ['c','Bolagen blir automatiskt en enda juridisk person.',false,'Koncernföretagen är fortfarande separata juridiska personer.']]},
+ {id:'r18',group:2,type:'multi',title:'Nyemission',text:'Vilka påståenden om en nyemission är riktiga? Välj alla som stämmer.',sources:['abl'],options:[
+ ['a','Bolaget ger ut nya aktier.',true,'Nya aktier tillkommer vid en nyemission.'],
+ ['b','En kontant nyemission kan ge bolaget mer pengar och öka eget kapital utan att vara en försäljningsintäkt.',true,'Ägarfinansiering är en kapitaltransaktion, inte intäkt från verksamhetens försäljning.'],
+ ['c','En ägare som inte deltar kan få en mindre procentuell ägarandel.',true,'När fler aktier ges ut kan den tidigare ägarens andel spädas ut.'],
+ ['d','Nyemission betyder endast att gamla aktier byter ägare mellan två privatpersoner.',false,'En sådan handel ger inte i sig ut nya aktier och tillför normalt inte bolaget kapital.']]}
+];
+const byId=Object.fromEntries(questions.map(q=>[q.id,q]));
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state={version:1,mode:'',group:0,index:0,modal:false,practice:{},run:null,view:null};
+function save(){try{localStorage.setItem(storage,JSON.stringify(state));}catch{}}
+function cleanAnswer(raw,q){return q.type==='match'?Object.fromEntries(q.pairs.map(([id])=>[id,q.choices.some(([v])=>v===raw?.[id])?raw[id]:''])):Array.isArray(raw)?raw.filter(v=>q.options.some(([id])=>id===v)).slice(0,q.options.length):[];}
+function cleanRecord(raw,q){if(!raw||typeof raw!=='object')return null;const answer=cleanAnswer(raw.answer,q),first=typeof raw.first==='boolean'?raw.first:null;return {answer,first,checked:raw.checked===true,facit:raw.facit===true,review:raw.review&&typeof raw.review==='object'?{answer:cleanAnswer(raw.review.answer,q),correct:raw.review.correct===true,facit:raw.review.facit===true}:null};}
+function load(){try{const p=JSON.parse(localStorage.getItem(storage));if(p?.version!==1)return;state.mode=['practice','mixed'].includes(p.mode)?p.mode:'';state.group=Number.isInteger(p.group)&&p.group>=0&&p.group<3?p.group:0;state.index=Number.isInteger(p.index)&&p.index>=0&&p.index<6?p.index:0;state.modal=p.modal===true;for(const q of questions){const r=cleanRecord(p.practice?.[q.id],q);if(r)state.practice[q.id]=r;}if(p.run&&Array.isArray(p.run.order)&&p.run.order.length===18&&new Set(p.run.order).size===18&&p.run.order.every(id=>byId[id])){state.run={order:p.run.order,position:Math.max(0,Math.min(17,Number.isInteger(p.run.position)?p.run.position:0)),records:{},finished:p.run.finished===true};for(const q of questions){const r=cleanRecord(p.run.records?.[q.id],q);if(r)state.run.records[q.id]=r;}}if(state.mode==='mixed'&&!state.run)state.mode='';if(p.view&&byId[p.view.id]&&['practice','mixed'].includes(p.view.mode))state.view=p.view;}catch{}}
+function order(){return state.mode==='mixed'?state.run.order:questions.filter(q=>q.group===state.group).map(q=>q.id);}
+function position(){return state.mode==='mixed'?state.run.position:state.index;}
+function question(){return byId[order()[position()]];}
+function records(mode=state.mode){return mode==='mixed'?state.run?.records||{}:state.practice;}
+function record(){const q=question(),all=records();if(!all[q.id])all[q.id]={answer:q.type==='match'?{}:[],first:null,checked:false,facit:false,review:null};return all[q.id];}
+function grade(q,answer){return q.type==='match'?q.pairs.every(([id,,target])=>answer?.[id]===target):q.options.every(([id,,right])=>answer?.includes(id)===right);}
+function complete(q,answer){return q.type==='match'?q.pairs.every(([id])=>!!answer?.[id]):Array.isArray(answer)&&answer.length>0;}
+function sourceHtml(q){return `<p class="question-source">Källor: ${q.sources.map(id=>`<a href="${sources[id].url}" target="_blank" rel="noopener">${sources[id].title}</a>`).join('; ')}. Regelkontroll 2026-12-03.</p>`;}
+function explanations(q,answer,facit=false){if(q.type==='match')return q.pairs.map(([id,term,target,why])=>{const chosen=q.choices.find(([v])=>v===answer?.[id])?.[1]||'Inte valt',right=q.choices.find(([v])=>v===target)[1],ok=answer?.[id]===target;return `<div class="explanation" data-answer="${facit||ok?'correct':'incorrect'}"><strong>${esc(term)}</strong><span class="answer-status">${facit?'Rätt koppling':ok?'Rätt koppling':'Behöver ändras'}: ${esc(right)}</span>${!facit?`<p class="small">Ditt val: ${esc(chosen)}</p>`:''}<p>${why}</p></div>`;}).join('')+sourceHtml(q);return q.options.map(([id,text,right,why])=>`<div class="explanation" data-answer="${right?'correct':'incorrect'}"><strong>${esc(text)}</strong><span class="answer-status">${right?'Rätt alternativ':'Fel alternativ'}${!facit?(answer?.includes(id)?' · Du valde detta':' · Du valde inte detta'):''}</span><p>${why}</p></div>`).join('')+sourceHtml(q);}
+function feedback(kind,title,detail){$('rules-feedback').dataset.kind=kind;$('rules-feedback-title').textContent=title;$('rules-feedback-detail').textContent=detail;}
+function renderFeedback(){const q=question(),r=record();$('rules-explanations').hidden=!r.checked;$('rules-show').hidden=!r.checked;if(!r.checked){feedback('neutral','Din tur att svara',q.type==='multi'?'Välj alla riktiga alternativ. För att få rätt på frågan måste hela urvalet stämma.':q.type==='match'?'Välj en koppling på varje rad.':'Välj det alternativ du tycker är riktigt.');return;}const ok=grade(q,r.answer);feedback(r.facit?'answer':ok?'correct':'incorrect',r.facit?'FACIT':ok?'RÄTT SVAR!':'INTE RÄTT ÄNNU',r.facit?'Läs förklaringarna. Facit ger ingen poäng på frågans första svar.':ok?'Hela svaret stämmer. Läs varför alternativen eller kopplingarna är rätt eller fel.':'Läs förklaringarna. Du kan ändra svaret och försöka igen. Förstasvarets poäng ändras inte.');$('rules-explanations').innerHTML=explanations(q,r.answer,r.facit);}
+function renderLesson(){const q=question(),r=record(),i=position(),ids=order();$('rules-form').dataset.question=q.id;$('rules-number').textContent=state.mode==='mixed'?`Blandat övningstest · Fråga ${i+1} av 18`:`${groups[q.group]} · Fråga ${i+1} av 6`;$('rules-title').textContent=q.title;$('rules-question').textContent=q.text;$('rules-instruction').textContent=q.type==='multi'?'Flervalsfråga: flera alternativ är riktiga.':q.type==='match'?'Matchning: fyll i alla rader.':'Envalsfråga: ett alternativ är riktigt.';
+ $('rules-form').innerHTML=q.type==='match'?`<div class="rules-match">${q.pairs.map(([id,term])=>`<label><span>${esc(term)}</span><select data-match="${id}" aria-label="${esc(term)}"><option value="">Välj koppling</option>${q.choices.map(([v,label])=>`<option value="${v}" ${r.answer[id]===v?'selected':''}>${esc(label)}</option>`).join('')}</select></label>`).join('')}</div>`:`<fieldset class="rules-options"><legend class="sr-only">${q.type==='multi'?'Välj alla riktiga alternativ':'Välj ett alternativ'}</legend>${q.options.map(([id,text])=>`<label class="rules-choice"><input type="${q.type==='multi'?'checkbox':'radio'}" name="rules-choice" value="${id}" ${r.answer.includes(id)?'checked':''}><span>${esc(text)}</span></label>`).join('')}</fieldset>`;
+ $('rules-previous').disabled=i===0;$('rules-stage').innerHTML=ids.map((id,j)=>`<option value="${j}">${j+1}. ${byId[id].title}</option>`).join('');$('rules-stage').value=String(i);renderFeedback();}
+function score(all){return Object.values(all).filter(r=>r.first===true).length;}
+function reviewed(all){return Object.values(all).filter(r=>r.review).length;}
+function renderMain(){const total=reviewed(state.practice);$('rules-progress').textContent=`${total} av 18 övningsfrågor genomgångna`;$('rules-teacher').disabled=!state.mode;
+ $('rules-groups').innerHTML=groups.map((name,g)=>{const qs=questions.filter(q=>q.group===g),done=qs.filter(q=>state.practice[q.id]?.review).length;return `<section class="block-card"><span class="block-status">${done} av 6 genomgångna</span><h2>${name}</h2><p>${['Extern redovisning, civillagstiftning, god redovisningssed, skatter och bokslutsformer.','Årsredovisningens delar, noter, förvaltning, revision och hållbarhetsinformation.','Årsstämma, ansvarsfrihet, eget kapital, utdelning, koncern och nyemission.'][g]}</p><button type="button" class="primary" data-rules-group="${g}">${done?'Öva vidare':'Börja öva'}</button></section>`;}).join('');
+ const run=state.run,done=run?reviewed(run.records):0;$('rules-test-resume').hidden=!run||run.finished;$('rules-test-start').textContent=run?'Starta nytt blandat test':'Starta blandat test';$('rules-test-state').textContent=run?`${done} av 18 genomgångna. Förstasvar rätt: ${score(run.records)}. Ingen godkändgräns används.`:'Ingen godkändgräns används i övningstestet.';
+ const view=state.view,q=view?byId[view.id]:null,r=view?records(view.mode)[view.id]:null;
+ $('rules-review').hidden=!q||!r?.review;if(q&&r?.review)$('rules-review').innerHTML=`<h2>${r.review.facit?'Facit':r.review.correct?'Rätt svar':'Genomgång'}: ${q.title}</h2><p>${q.text}</p><p class="small">${view.mode==='mixed'?'Blandat test':'Övningsfråga'} · ${r.first?'Rätt på första svaret':'Inte rätt på första svaret eller facit använt'}</p>${explanations(q,r.review.answer,r.review.facit)}`;
+ $('rules-result').hidden=!run?.finished;if(run?.finished)$('rules-result').innerHTML=`<h2>Det blandade testet är genomgånget</h2><p class="rules-score">${score(run.records)} av 18 poäng</p><p>Poängen bygger på första svaret på varje hel fråga. Facit och omförsök ger inga extra poäng. Detta är ett övningsresultat, inte ett tentabetyg.</p><h3>Frågor att repetera</h3>${run.order.some(id=>run.records[id]?.first!==true)?`<ul class="rules-result-list">${run.order.filter(id=>run.records[id]?.first!==true).map(id=>`<li>${byId[id].title}</li>`).join('')}</ul>`:'<p>Du svarade rätt på alla frågor på första försöket.</p>'}`;
+}
+function open(){state.modal=true;renderLesson();renderMain();if(!$('rules-lesson').open)$('rules-lesson').showModal();save();}
+function close(){state.modal=false;$('rules-lesson').close();save();$('rules-teacher').focus();}
+function update(){const q=question(),r=record();r.answer=q.type==='match'?Object.fromEntries([...$('rules-form').querySelectorAll('[data-match]')].map(e=>[e.dataset.match,e.value])):[...$('rules-form').querySelectorAll('input:checked')].map(e=>e.value);r.checked=false;r.facit=false;renderFeedback();save();}
+function check(){const q=question(),r=record();if(!complete(q,r.answer)){feedback('incorrect','SVARET ÄR INTE KLART',q.type==='match'?'Välj en koppling på varje rad.':'Välj minst ett alternativ. Ett tomt svar räknas inte som ett försök.');return;}const ok=grade(q,r.answer);if(r.first===null)r.first=ok;r.checked=true;r.facit=false;r.review={answer:JSON.parse(JSON.stringify(r.answer)),correct:ok,facit:false};renderFeedback();renderMain();save();$('rules-feedback').scrollIntoView({block:'nearest'});}
+function facit(){const r=record();if(r.first===null)r.first=false;r.checked=true;r.facit=true;r.review={answer:JSON.parse(JSON.stringify(r.answer)),correct:false,facit:true};renderFeedback();renderMain();save();$('rules-feedback').scrollIntoView({block:'nearest'});}
+function show(){if(!record().checked)return;state.view={mode:state.mode,id:question().id};if(state.mode==='mixed'&&reviewed(state.run.records)===18)state.run.finished=true;renderMain();close();window.scrollTo({top:0,behavior:'instant'});}
+function setPosition(i){if(state.mode==='mixed')state.run.position=i;else state.index=i;}
+function startGroup(g){state.mode='practice';state.group=g;const list=questions.filter(q=>q.group===g),i=list.findIndex(q=>!state.practice[q.id]?.review);state.index=i<0?0:i;state.view=null;open();}
+function shuffle(ids){const a=[...ids];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+$('rules-groups').addEventListener('click',e=>{const b=e.target.closest('[data-rules-group]');if(b)startGroup(Number(b.dataset.rulesGroup));});
+$('rules-test-start').addEventListener('click',()=>{state.mode='mixed';state.run={order:shuffle(questions.map(q=>q.id)),position:0,records:{},finished:false};state.view=null;open();});
+$('rules-test-resume').addEventListener('click',()=>{state.mode='mixed';const i=state.run.order.findIndex(id=>!state.run.records[id]?.review);if(i>=0)state.run.position=i;state.view=null;open();});
+$('rules-teacher').addEventListener('click',()=>{if(!state.mode)return;const q=question();if(state.view?.mode===state.mode&&state.view.id===q.id&&position()<order().length-1)setPosition(position()+1);open();});
+$('rules-form').addEventListener('change',update);$('rules-form').addEventListener('submit',e=>{e.preventDefault();check();});$('rules-check').addEventListener('click',check);$('rules-facit').addEventListener('click',facit);$('rules-show').addEventListener('click',show);$('rules-close').addEventListener('click',close);
+$('rules-lesson').addEventListener('cancel',e=>{e.preventDefault();close();});$('rules-previous').addEventListener('click',()=>{setPosition(Math.max(0,position()-1));state.view=null;open();});$('rules-stage').addEventListener('change',()=>{setPosition(Number($('rules-stage').value));state.view=null;open();});
+$('rules-source-list').innerHTML=Object.values(sources).map(s=>`<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join('');
+load();renderMain();window.addEventListener('app:open-block',e=>{if(e.detail==='arsredovisning'){renderMain();if(state.modal&&state.mode)open();}});
+})();
+</script>
+<script>
+(()=>{
+function route(){const block=location.hash.slice(1),booking=block==='bokforing',analysis=block==='nyckeltal',rules=block==='arsredovisning';for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();document.getElementById('home-app').hidden=booking||analysis||rules;document.getElementById('booking-app').hidden=!booking;document.getElementById('analysis-app').hidden=!analysis;document.getElementById('rules-app').hidden=!rules;document.title=booking?'T-konton – Hos magistern':analysis?'Finansiella nyckeltal – Hos magistern':rules?'Årsredovisning, regler och ansvar – Hos magistern':'Hos magistern – ekonomiträning';window.scrollTo({top:0,behavior:'instant'});if(booking||analysis||rules)window.dispatchEvent(new CustomEvent('app:open-block',{detail:block}));}
 document.addEventListener('click',e=>{const home=e.target.closest('[data-home]'),block=e.target.closest('[data-block]');if(home)location.hash='';else if(block)location.hash=block.dataset.block;});
 window.addEventListener('hashchange',route);route();
 })();
